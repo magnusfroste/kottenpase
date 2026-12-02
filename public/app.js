@@ -172,7 +172,10 @@
   function not(cx, cy, r, farg) {
     var f = FARG[farg] || FARG.rod;
     return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + f.farg + '" stroke="' + f.mork + '" stroke-width="' + (r * 0.16) + '"/>' +
-      '<path d="M' + (cx - r * 0.42) + ',' + (cy - r * 0.42) + ' a' + (r * 0.6) + ',' + (r * 0.6) + ' 0 0 1 ' + (r * 0.5) + ',-' + (r * 0.1) + '" fill="none" stroke="#fff" stroke-width="' + (r * 0.16) + '" stroke-linecap="round" opacity=".45"/>';
+      '<path d="M' + (cx - r * 0.42) + ',' + (cy + r * 0.05) + ' a' + (r * 0.6) + ',' + (r * 0.6) + ' 0 0 0 ' + (r * 0.3) + ',' + (r * 0.5) + '" fill="none" stroke="#fff" stroke-width="' + (r * 0.16) + '" stroke-linecap="round" opacity=".45"/>' +
+      /* the nut's cap and stalk, so the coloured nut still reads as a nut */
+      '<path d="M' + (cx - r * 1.08) + ',' + (cy - r * 0.15) + ' C' + (cx - r * 1.08) + ',' + (cy - r * 1.05) + ' ' + (cx + r * 1.08) + ',' + (cy - r * 1.05) + ' ' + (cx + r * 1.08) + ',' + (cy - r * 0.15) + ' Z" fill="#8a5f36" stroke="#6b4a24" stroke-width="' + (r * 0.1) + '"/>' +
+      '<path d="M' + cx + ',' + (cy - r * 0.8) + ' v' + (-r * 0.4) + '" stroke="#6b4a24" stroke-width="' + (r * 0.22) + '" stroke-linecap="round"/>';
   }
 
   /* Påsen: en öppen påse med rund botten, nötterna i rader så att de går att räkna. */
@@ -183,7 +186,9 @@
     h2.push('<path d="M' + (xm - v) + ',' + topp + ' L' + (xm + v) + ',' + topp +
       ' L' + (x + w * 0.94) + ',' + (bot - h * 0.10) + ' Q' + (x + w * 0.96) + ',' + bot + ' ' + (x + w * 0.82) + ',' + bot +
       ' L' + (x + w * 0.18) + ',' + bot + ' Q' + (x + w * 0.04) + ',' + bot + ' ' + (x + w * 0.06) + ',' + (bot - h * 0.10) + ' Z" fill="#f6e7d2" stroke="#c9b393" stroke-width="4"/>');
-    h2.push('<path d="M' + (xm - v) + ',' + topp + ' q' + v + ',-' + (h * 0.05) + ' ' + (2 * v) + ',0" fill="none" stroke="#c9b393" stroke-width="5" stroke-linecap="round"/>');
+    /* a paper bag: creases down the sides and a folded-over rim at the opening */
+    h2.push('<path d="M' + (xm - v * 0.62) + ',' + (topp + h * 0.08) + ' l' + (-w * 0.05) + ',' + (h * 0.22) + ' M' + (xm + v * 0.62) + ',' + (topp + h * 0.08) + ' l' + (w * 0.05) + ',' + (h * 0.22) + '" fill="none" stroke="#dcc6a6" stroke-width="4" stroke-linecap="round"/>');
+    h2.push('<path d="M' + (xm - v - w * 0.03) + ',' + (topp - h * 0.02) + ' L' + (xm - v * 0.5) + ',' + (topp - h * 0.07) + ' L' + xm + ',' + (topp - h * 0.02) + ' L' + (xm + v * 0.5) + ',' + (topp - h * 0.07) + ' L' + (xm + v + w * 0.03) + ',' + (topp - h * 0.02) + ' L' + (xm + v + w * 0.02) + ',' + (topp + h * 0.07) + ' L' + (xm - v - w * 0.02) + ',' + (topp + h * 0.07) + ' Z" fill="#ead3b2" stroke="#c9b393" stroke-width="4" stroke-linejoin="round"/>');
     var perRad = 3, rader = Math.ceil(n / perRad);
     var inW = w * 0.70, inH = h * 0.60, y0 = topp + h * 0.17;
     var rr = Math.min(inW / (perRad * 2.5), inH / (rader * 2.3));
