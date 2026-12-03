@@ -11,8 +11,8 @@
    * 1. Ren uppgiftsgenerator                                            *
    * ------------------------------------------------------------------ */
   var FARG = {
-    rod: { namn: "röd", farg: "#c9503f", mork: "#8f3527" },
-    bla: { namn: "blå", farg: "#3f6fbf", mork: "#2a4c85" }
+    rod: { namn: "röd", flera: "röda", farg: "#c9503f", mork: "#8f3527" },
+    bla: { namn: "blå", flera: "blå", farg: "#3f6fbf", mork: "#2a4c85" }
   };
   var SVAR = [
     { id: "sakert", ord: "Säkert", farg: "#2f7d5a" },
@@ -49,10 +49,10 @@
   }
   function forklaring(notter, farg, svar) {
     var n = rakna(notter, farg), andra = notter.length - n;
-    if (svar === "sakert") return "Alla " + notter.length + " nötter är " + FARG[farg].namn + ". Då är det säkert.";
+    if (svar === "sakert") return "Alla " + notter.length + " nötter är " + FARG[farg].flera + ". Då är det säkert.";
     if (svar === "omojligt") return "Ingen av de " + notter.length + " nötterna är " + FARG[farg].namn + ". Då är det omöjligt.";
-    return n + " " + FARG[farg].namn + (n === 1 ? "" : "a") + " och " + andra + " " +
-      FARG[farg === "rod" ? "bla" : "rod"].namn + (andra === 1 ? "" : "a") +
+    return n + " " + (n === 1 ? FARG[farg].namn : FARG[farg].flera) + " och " + andra + " " +
+      (andra === 1 ? FARG[farg === "rod" ? "bla" : "rod"].namn : FARG[farg === "rod" ? "bla" : "rod"].flera) +
       ". Då är det kanske.";
   }
 
@@ -116,7 +116,7 @@
       niva: 3, typ: "bagval", pasar: par, farg: farg, ratt: ratt3,
       fragaText: "I vilken påse är chansen störst att få en " + FARG[farg].namn + " nöt?",
       text: "Påse " + (ratt3 === 0 ? "ett" : "två") + " har " + Math.max(antalA, antalB) +
-        " " + FARG[farg].namn + (Math.max(antalA, antalB) === 1 ? "" : "a") + " av " + tot3 +
+        " " + (Math.max(antalA, antalB) === 1 ? FARG[farg].namn : FARG[farg].flera) + " av " + tot3 +
         ". Där är chansen störst."
     };
   }
@@ -124,22 +124,13 @@
   /* ------------------------------------------------------------------ *
    * 2. Kotten (egen SVG, fem uttryck – samma figur som i familjen)       *
    * ------------------------------------------------------------------ */
+  function kottenInner(uttryck) {
+    /* Skolappars officiella Kotten (kotten/<humör>.svg), aldrig en egen ritning */
+    var hum = { glad: "hej", firar: "jublar", hejar: "godkand", funderar: "forsok", tanker: "granskar" }[uttryck] || "hej";
+    return '<image href="kotten/' + hum + '.svg" x="0" y="0" width="60" height="60"/>';
+  }
   function kottenSvg(uttryck, klass) {
-    var F = "#b07d4b", M = "#8a5f36", O = "#2b2118", mun, ogen = "", extra = "";
-    if (uttryck === "hejar") { mun = '<path d="M22 36 q8 8 16 0" fill="none" stroke="' + O + '" stroke-width="2.4" stroke-linecap="round"/>'; }
-    else if (uttryck === "firar") {
-      mun = '<path d="M21 34 q9 12 18 0" fill="#fff"/><path d="M21 34 q9 12 18 0" fill="none" stroke="' + O + '" stroke-width="2.4" stroke-linecap="round"/>';
-      extra = '<path d="M10 12 l3 6M50 12 l-3 6M30 6 v5" stroke="#e8a33d" stroke-width="2.2" stroke-linecap="round" fill="none"/>';
-    }
-    else if (uttryck === "tanker") { mun = '<path d="M24 37 h11" stroke="' + O + '" stroke-width="2.4" stroke-linecap="round" fill="none"/>'; ogen = '<circle cx="46" cy="24" r="4" fill="none" stroke="' + M + '" stroke-width="1.6" opacity=".5"/>'; }
-    else if (uttryck === "funderar") { mun = '<path d="M22 38 q8 -6 16 0" fill="none" stroke="' + O + '" stroke-width="2.4" stroke-linecap="round"/>'; }
-    else { mun = '<path d="M22 34 q8 8 16 0" fill="none" stroke="' + O + '" stroke-width="2.4" stroke-linecap="round"/>'; }
-    var oga = '<circle cx="23" cy="24" r="5.2" fill="#fff"/><circle cx="37" cy="24" r="5.2" fill="#fff"/>' +
-      '<circle cx="24" cy="24.6" r="2.5" fill="' + O + '"/><circle cx="36" cy="24.6" r="2.5" fill="' + O + '"/>';
-    return '<svg class="' + (klass || "kotten-svg") + '" viewBox="0 0 60 60" aria-hidden="true">' + extra +
-      '<path d="M30 6 q9 4 12 12 q9 12 4 24 q-4 12 -16 14 q-12 -2 -16 -14 q-5 -12 4 -24 q3 -8 12 -12z" fill="' + F + '"/>' +
-      '<path d="M19 20 q11 -5 22 0M16 30 q14 -5 28 0M16 40 q14 -4 28 0" stroke="' + M + '" stroke-width="1.7" fill="none" opacity=".85" stroke-linecap="round"/>' +
-      oga + ogen + mun + '</svg>';
+    return '<svg class="' + (klass || "kotten-svg") + '" viewBox="0 0 60 60" aria-hidden="true">' + kottenInner(uttryck) + '</svg>';
   }
 
   /* ------------------------------------------------------------------ *
