@@ -15,8 +15,6 @@ window.__ROST = {
  "Påse": "04fad1a26e",
  "två": "90c2e60744",
  ". Där är chansen störst.": "9779a1e5f9",
- "var(--bläck)": "b55e81afd6",
- "color-mix(in srgb, var(--accent) 9%, #fff)": "7f1125ab70",
  "röda ·": "1f63268e22",
  "Rätt!": "45b63d28cc",
  "Titta i påsen.": "8a5a7fe35a",
