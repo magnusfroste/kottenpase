@@ -203,7 +203,7 @@
   var RUNDA = 8;
   var S = {
     skarm: "start", niva: 1, runda: 1, item: 0, svarRatt: 0, stjarnor: 0,
-    fel: 0, p: null, klar: false, visaRatt: false, sistaVal: -1
+    fel: 0, p: null, klar: false, visaRatt: false, sistaVal: -1, nr: 0
   };
 
   function layoutFor(el) {
@@ -362,6 +362,7 @@
 
   function nyUppgift() {
     S.p = uppgift(S.niva);
+    S.nr++;
     S.klar = false; S.fel = 0; S.visaRatt = false; S.sistaVal = -1;
     ritaScen(); ritaPrickar();
     sag(S.p.fragaText);
@@ -388,10 +389,10 @@
       setTimeout(function () { ljud(1040, 0.18, "sine"); }, 260);
       sag("Rätt! " + p.text);
       kottenByt("firar");
-      setTimeout(function () {
+      vidareNarRostenTystnat(2600, function () {
         kottenByt("glad");
         if (S.item >= RUNDA) rundaKlar(); else nyUppgift();
-      }, 2600);
+      });
     } else {
       S.fel++;
       ritaScen();
@@ -403,17 +404,29 @@
         ritaScen();
         sag("Titta i påsen. " + p.text);
         kottenByt("tanker");
-        setTimeout(function () {
+        vidareNarRostenTystnat(3400, function () {
           S.item++;
           kottenByt("glad");
           if (S.item >= RUNDA) rundaKlar(); else nyUppgift();
-        }, 3400);
+        });
       } else {
         sag("Titta i påsen. " + p.fragaText);
         spar("hint");
         setTimeout(function () { ritaScen(); startIdle(); }, 600);
       }
     }
+  }
+
+  /* Vidare tidigast efter paus ms och först när rösten har läst klart – och bara om barnet
+     fortfarande är på samma uppgift (inte har gått vidare, börjat om eller lämnat spelet). */
+  function vidareNarRostenTystnat(paus, gaVidare) {
+    var nr = S.nr;
+    setTimeout(function () {
+      window.__rostNar(function () {
+        if (nr !== S.nr || S.skarm !== "spel") return;
+        gaVidare();
+      });
+    }, paus);
   }
 
   function rundaKlar() {
