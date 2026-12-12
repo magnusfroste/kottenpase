@@ -1,22 +1,48 @@
 # Kotten och påsen
 
-Säkert, kanske eller omöjligt – matematik åk 1–3 (Lgr22 MA.1-3.4.1, MA.1-3.1.1).
+Titta i påsen: är det säkert, kanske eller omöjligt att Kotten drar en röd nöt? Frågan läses upp.
 
-Kotten har en påse med röda och blå nötter och drar en nöt utan att titta. Barnet tittar i påsen
-och avgör om det är säkert, kanske eller omöjligt att nöten har en viss färg:
+![Kotten och påsen](public/kort.png)
 
-1. **Nivå 1** – påsen har bara en färg. Frågan gäller antingen den färgen (säkert) eller den som
-   inte finns (omöjligt).
-2. **Nivå 2** – oftast båda färgerna (kanske), ibland bara en, så att barnet måste titta i påsen
-   varje gång i stället för att gissa på föregående svar.
-3. **Nivå 3** – två påsar med lika många nötter och olika många av den frågade färgen. Barnet
-   trycker på påsen där chansen är störst, alltså måste hen jämföra i stället för att räkna det
-   största antalet.
+**Spela:** https://kottenpase.skolappar.org · **På Skolappar:** [skolappar.org/app/kottenpase](https://www.skolappar.org/app/kottenpase) · öppen källkod (MIT)
 
-Frågan skrivs ut **och** läses upp på svenska; svarskorten har egen form och färg (grön bock, gult
-frågetecken, rött kryss). Fel svar kostar inget – efter två försök lyser rätt kort och rundan går
-vidare. Åtta uppgifter per runda, stjärnor och "en runda till". Efter varje svar visas hur många
-nötter av varje färg påsen innehöll ("4 röda · 2 blå").
+## Om appen
+
+Kotten har en påse full med röda och blå nötter. Han drar en nöt utan att titta – och barnet ska
+avgöra om det är säkert, kanske eller omöjligt att nöten har en viss färg. Svaret finns alltid i
+påsen, aldrig i en gissning.
+
+- Nivå 1: påsen har bara en färg. Frågar Kotten efter den färgen är det säkert, frågar han efter den
+  andra är det omöjligt.
+- Nivå 2: påsen har oftast båda färgerna (kanske), men ibland bara en – barnet måste alltså titta i
+  påsen varje gång i stället för att gissa utifrån föregående svar.
+- Nivå 3: två påsar med lika många nötter men olika många av den frågade färgen. Barnet trycker på
+  den påse där chansen är störst, vilket kräver en jämförelse och inte bara en räkning.
+
+Frågan skrivs ut och läses upp på svenska. De tre svarskorten har egen form och färg: grön bock för
+säkert, gult frågetecken för kanske och rött kryss för omöjligt. Stämmer svaret lyser kortet och
+påsen visar hur många nötter av varje färg den innehöll ("4 röda · 2 blå"), och Kotten förklarar
+varför. Är det fel händer inget farligt: Kotten funderar, frågan läses om, och efter två försök
+lyser rätt kort och spelet går vidare.
+
+Åtta uppgifter per runda, ungefär 3–5 minuter. Prickar visar hur många som är kvar och stjärnorna
+hur många som blev rätt; resultatrutan säger "8 av 8 rätt" och erbjuder en runda till, med svårare
+nivå vid 6 rätt. Högtalarknappen läser om frågan och ljudknappen stänger av både tal och ljud.
+
+Spelet tränar Lgr22 MA.1-3.4.1: "Slumpmässiga händelser i konkreta situationer." och MA.1-3.1.1:
+"Naturliga tal och deras egenskaper samt hur talen delas upp och används för att ange antal och
+ordning." – barnet måste hålla reda på antal och jämföra mängder för att avgöra chansen.
+
+## Läroplanen
+
+Kotten och påsen följer Lgr22 och tränar det här centrala innehållet:
+
+- **Matematik, åk 1–3 – Taluppfattning och tals användning:** Naturliga tal och deras egenskaper samt hur talen delas upp och används för att ange antal och ordning. (MA.1-3.1.1)
+- **Matematik, åk 1–3 – Sannolikhet och statistik:** Slumpmässiga händelser i konkreta situationer. (MA.1-3.4.1)
+
+## Om Skolappar
+
+Kotten och påsen är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Kotten och påsen körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
 
 ## Filer
 
@@ -47,3 +73,13 @@ Rikt browser-test: `python3 -m http.server` i `public/`, sedan touch-events på 
    kraftpappersfärgad med tydlig kant.
 3. I stående läge blev två påsar sida vid sida 246 px breda med 714 px höjd (tom påse, små nötter).
    Nu staplas de i stället, 528 px breda och 349 px höga var.
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
